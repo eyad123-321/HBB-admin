@@ -199,6 +199,10 @@
       if (active) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
     });
     if (pageTitle) pageTitle.textContent = name === 'applications' ? 'Applications' : 'Overview';
+    const pageSub = $('page-subtitle');
+    if (pageSub) pageSub.textContent = name === 'applications'
+      ? 'Review, search, and manage every volunteer application.'
+      : 'Manage volunteer applications and keep the HBB community moving forward.';
     closeSidebar();
   }
   navItems.forEach(btn => btn.addEventListener('click', () => goView(btn.dataset.view)));
@@ -226,6 +230,19 @@
     const navCount = $('nav-new-count');
     const n = (stats && stats.new) || 0;
     if (navCount) { navCount.textContent = String(n); navCount.setAttribute('data-empty', n ? 'false' : 'true'); }
+
+    // status insight bars
+    const total = (stats && stats.total) || 0;
+    const keys = ['new','pending','accepted','rejected'];
+    keys.forEach(k => {
+      const val = (stats && stats[k]) || 0;
+      const bar = $('bar-' + k);
+      const label = $('bar-' + k + '-val');
+      if (label) label.textContent = String(val);
+      if (bar) bar.style.width = total > 0 ? Math.max((val / total) * 100, val > 0 ? 4 : 0) + '%' : '0%';
+    });
+    const note = $('insight-note');
+    if (note) note.textContent = total > 0 ? `Based on ${total} application${total === 1 ? '' : 's'} in the live backend.` : 'No applications yet.';
   }
 
   function applyFilters() {
@@ -483,9 +500,17 @@
   });
 
   /* ---------- init ---------- */
+  function setHeaderDate() {
+    const el = $('header-date');
+    if (!el) return;
+    const d = new Date();
+    el.textContent = d.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
   async function init() {
+    setHeaderDate();
     // check API
-    const banner = env-banner;
+    const banner = $('env-banner');
     try {
       let d;
       if (isAppsScript(API_BASE)) {
@@ -505,7 +530,7 @@
       }
     } catch (e) {
       setApiStatus(false, 'Offline');
-      if (banner) { banner.className='env-banner is-error'; banner.innerHTML='<strong>Backend not connected.</strong> No data can be loaded. Configure the backend API_BASE and deploy the backend. No demo records are shown.'; }
+      if (banner) { banner.className = 'env-banner is-error'; banner.innerHTML = '<strong>Backend not connected.</strong> No data can be loaded. Configure the backend API_BASE and deploy the backend. No demo records are shown.'; }
     }
     const ok = await checkSession();
     if (ok) await loadApplications();

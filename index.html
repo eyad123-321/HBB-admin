@@ -102,9 +102,11 @@
           <div>
             <p class="page-kicker">Heaven Beyond Borders</p>
             <h1 class="page-title" id="page-title">Overview</h1>
+            <p class="page-subtitle" id="page-subtitle">Manage volunteer applications and keep the HBB community moving forward.</p>
           </div>
         </div>
         <div class="app-header-right">
+          <p class="header-date" id="header-date"></p>
           <button class="btn btn-ghost btn-small" id="refresh-btn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12a8 8 0 0 0-13.66-5.66L4 9m0 3a8 8 0 0 0 13.66 5.66L20 15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             <span>Refresh</span>
@@ -146,30 +148,48 @@
             </article>
           </div>
 
-          <div class="panel">
-            <div class="panel-header">
-              <div>
-                <h2 class="panel-title">Recent applications</h2>
-                <p class="panel-sub">The latest people who reached out to join HBB.</p>
+          <div class="overview-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Recent applications</h2>
+                  <p class="panel-sub">The latest people who reached out to join HBB.</p>
+                </div>
+                <button class="btn btn-ghost btn-small" data-goto="applications">View all</button>
               </div>
-              <button class="btn btn-ghost btn-small" data-goto="applications">View all</button>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Skills</th>
+                      <th>Location</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                      <th><span class="sr-only">Action</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-tbody">
+                    <tr><td colspan="6" class="empty-cell">Loading applications...</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Name</th>
-                    <th>Skills</th>
-                    <th>Location</th>
-                    <th>Status</th>
-                    <th>Date</th>
-                    <th><span class="sr-only">Action</span></th>
-                  </tr>
-                </thead>
-                <tbody id="recent-tbody">
-                  <tr><td colspan="6" class="empty-cell">Loading applications...</td></tr>
-                </tbody>
-              </table>
+
+            <div class="panel panel-insight">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Status overview</h2>
+                  <p class="panel-sub">A live breakdown of application statuses.</p>
+                </div>
+              </div>
+              <div class="insight-body" id="status-insight">
+                <div class="insight-row"><span class="insight-label">New</span><div class="insight-track"><div class="insight-bar insight-bar-new" id="bar-new" style="width:0%"></div></div><span class="insight-val" id="bar-new-val">0</span></div>
+                <div class="insight-row"><span class="insight-label">Pending</span><div class="insight-track"><div class="insight-bar insight-bar-pending" id="bar-pending" style="width:0%"></div></div><span class="insight-val" id="bar-pending-val">0</span></div>
+                <div class="insight-row"><span class="insight-label">Accepted</span><div class="insight-track"><div class="insight-bar insight-bar-accepted" id="bar-accepted" style="width:0%"></div></div><span class="insight-val" id="bar-accepted-val">0</span></div>
+                <div class="insight-row"><span class="insight-label">Rejected</span><div class="insight-track"><div class="insight-bar insight-bar-rejected" id="bar-rejected" style="width:0%"></div></div><span class="insight-val" id="bar-rejected-val">0</span></div>
+                <p class="insight-note" id="insight-note">No applications yet.</p>
+              </div>
             </div>
           </div>
         </section>
